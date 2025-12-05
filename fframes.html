@@ -1,0 +1,127 @@
+<!docype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rich love savings club membership form</title>
+<style>
+body{
+front-family:arial,sans-serif;
+margin:20px;
+}
+h2{
+text-align:center;
+}
+form{
+max-width:600px;
+margin:0 auto;
+padding:20px;
+border:1px solid#ccc;
+border-radius:8px;
+}
+lable{
+  display:block;
+  margin-top:15px;
+  font-weight:bold;
+}
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="tel"]{
+  width:100%;
+  padding:8px;
+  margin-top:5px;
+  box-sizing:boader-box;
+}
+radio-group{
+margin-top:5px;
+}
+radio-group lable{
+margin-right:15px;
+}
+button{
+margin-top:20px;
+padding:10px 20px;
+background-color:#4caf50;
+border:none;
+border-radius:4px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+button:hover{
+ background-color:#45a049;
+}
+</style>
+</head>
+<body>
+<h2>Rich Love Savings Membership Foarm </h2>
+<form action="#"method="post">
+<lable for="fullname">full name:</lable>
+<input type="text" id="fullname" name="fullname" required/>
+
+<lable for="dob">date of birth:</lable>
+<input type="date" id="dob" name="dob" required/>
+
+<lable>gender:</lable>
+<div class="radio-group">
+  <lable><input type="radio"name="gener" value="male" required />
+male</lable>
+<lable><input type="radio" name="gender" value="female"/>
+female</lable>
+<lable><input type="radio" name="gender" value=other/>
+other</lable>
+</div>
+<lable for ="contact">contact number:</labele>
+<input type="tel" id "contact" name="conact" required/>
+
+<lable for="email">email address :</lable>
+<input type="text" id="address" name=address" required/>
+
+<lable for="address">Residential address:</lable>
+<input type="text" id ="address" name="address" required/>
+
+<lable for ="startdate">membership start date:</lable>
+<input type="date" id="startdate" name="stardate"required/>
+
+<lable for ="savings">montghly savings amount:</lable>
+<input type="text" id ="savings" name="savings" required/>
+
+<lable>preferred payment method:</lable>
+<div class ="radio-group">
+<lable ><input type ="radio" name="payment" value="cash" required/>cash</lable>
+<lable><input type="radio" name="payment" value="bank transfweer"/>bank transfer</lable>
+<lable><input type="radio" name="payment"value="mobile money"/> mobile money</lable>
+</div>
+
+<h3>emergency contact</h3>
+<lable for="emergency name">name:</lable>
+<input type="text" id ="emergency name" name="emergency name" required/>
+
+<lable for ="relationship">relationship:</lable>
+<input type="text" id=relationship" name="relaionship"required/>
+
+
+<lable for="emergency contact">contact number:</lable>
+<input type="tell"id=emergency contact" name="emergency cotact"required/>
+
+<div style="margin-top:20px; text-align:center;">
+<button type="submit">submit</button>
+
+</div>
+</form>
+
+</body>
+<html>
+
+
+
+
+
+
+
+
+
+
+
+

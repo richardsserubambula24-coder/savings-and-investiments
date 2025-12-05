@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classic Foods — A Showcase</title>
+  <style>
+    :root{--bg:#fafafa;--card:#fff;--muted:#666}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial;line-height:1.5;margin:0;background:var(--bg);color:#111}
+    header, footer{background:#222;color:#fff;padding:1rem}
+    .container{max-width:1100px;margin:1rem auto;padding:1rem}
+    nav a{color:#fff;margin-right:1rem;text-decoration:none}
+    .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .card{background:var(--card);padding:1rem;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .tags{display:flex;gap:.5rem;flex-wrap:wrap}
+    .tag{background:#eee;padding:.25rem .5rem;border-radius:999px;font-size:.85rem}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:.5rem;border:1px solid #ddd;text-align:left}
+    footer small{color:#ccc}
+    .hero{display:flex;gap:1rem;align-items:center}
+    @media(max-width:700px){.hero{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <!-- Header + Navigation -->
+  <header>
+    <div class="container hero">
+      <div>
+        <h1>Classic Foods</h1>
+        <p class="muted">A small museum of beloved classic dishes from around the world.</p>
+        <nav aria-label="Main navigation">
+          <a href="#gallery">Gallery</a>
+          <a href="#recipes">Recipes</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <figure>
+        <picture>
+          <!-- responsive images -->
+          <source media="(min-width:800px)" srcset="https://images.unsplash.com/photo-1542444459-db47a27d1f2f?w=1200&auto=format&fit=crop&q=60">
+          <img src="https://images.unsplash.com/photo-1542444459-db47a27d1f2f?w=600&auto=format&fit=crop&q=60" alt="Assorted classic dishes on a table" width="320" style="border-radius:10px;">
+        </picture>
+        <figcaption>Classic dishes across cultures.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search + Filters (form uses various input types) -->
+    <section class="card" aria-labelledby="search-heading">
+      <h2 id="search-heading">Find a classic dish</h2>
+      <form id="search-form" action="#" method="get">
+        <label for="q">Search</label>
+        <input id="q" name="q" type="search" placeholder="e.g. pizza, sushi" />
+
+        <label for="region">Region</label>
+        <select id="region" name="region">
+          <option value="">All regions</option>
+          <option>Europe</option>
+          <option>Asia</option>
+          <option>Americas</option>
+          <option>Africa</option>
+        </select>
+
+        <fieldset>
+          <legend>Dietary tags</legend>
+          <label><input type="checkbox" name="veg"/> Vegetarian</label>
+          <label><input type="checkbox" name="gf"/> Gluten-free</label>
+        </fieldset>
+
+        <label for="email">Subscribe for recipes</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" />
+
+        <input type="range" name="spice" min="0" max="10" value="4" aria-label="Spiciness level" />
+        <button type="submit">Search</button>
+        <button type="reset">Reset</button>
+      </form>
+    </section>
+
+    <!-- Gallery using semantic article/section/figure tags -->
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <div class="grid">
+        <article class="card" data-tags="italian,cheesy">
+          <h3>Neapolitan Pizza <small>— Italy</small></h3>
+          <figure>
+            <img src="https://images.unsplash.com/photo-1548365328-8bdbd9d3bc30?w=800" alt="Slice of pizza" style="width:100%;border-radius:8px">
+            <figcaption>Wood-fired pizza with fresh basil and mozzarella.</figcaption>
+          </figure>
+          <p><strong>Why it's classic:</strong> simple high-quality ingredients: dough, tomatoes, mozzarella, basil.</p>
+          <div class="tags"><span class="tag">pizza</span><span class="tag">italian</span><span class="tag">vegetarian</span></div>
+        </article>
+
+        <article class="card" data-tags="japanese,seafood">
+          <h3>Sushi <small>— Japan</small></h3>
+          <img src="https://images.unsplash.com/photo-1543352634-1a7a3b2c5b6b?w=800" alt="Plate of sushi" style="width:100%;border-radius:8px">
+          <p>Vinegared rice paired with raw or cooked seafood — a balance of texture and freshness.</p>
+          <div class="tags"><span class="tag">sushi</span><span class="tag">japanese</span></div>
+        </article>
+
+        <article class="card" data-tags="mexican,spicy">
+          <h3>Tacos al Pastor <small>— Mexico</small></h3>
+          <img src="https://images.unsplash.com/photo-1601924582975-4f6b8a0f4f4d?w=800" alt="Tacos al pastor" style="width:100%;border-radius:8px">
+          <p>Marinated pork, pineapple, and warm tortillas — street food perfection.</p>
+          <div class="tags"><span class="tag">tacos</span><span class="tag">street food</span></div>
+        </article>
+
+        <article class="card" data-tags="indian,curry">
+          <h3>Butter Chicken <small>— India</small></h3>
+          <img src="https://images.unsplash.com/photo-1604908177447-8e5f6b0f3f9a?w=800" alt="Butter chicken in a bowl" style="width:100%;border-radius:8px">
+          <p>Rich tomato-cream gravy and tender chicken — a staple in many restaurants worldwide.</p>
+          <div class="tags"><span class="tag">indian</span><span class="tag">curry</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recipes table and details element to exercise many tags -->
+    <section id="recipes">
+      <h2>Sample recipes</h2>
+
+      <details>
+        <summary>Classic Margherita — Ingredients & steps</summary>
+        <article class="card">
+          <h3>Ingredients</h3>
+          <ul>
+            <li>Strong white flour</li>
+            <li>Water</li>
+            <li>Yeast</li>
+            <li>Tomato passata</li>
+            <li>Fresh mozzarella</li>
+            <li>Fresh basil</li>
+          </ul>
+
+          <h4>Steps</h4>
+          <ol>
+            <li>Make the dough and let it rise.</li>
+            <li>Stretch the base; add sauce and cheese.</li>
+            <li>Bake in a very hot oven.</li>
+          </ol>
+        </article>
+      </details>
+
+      <table class="card" aria-describedby="recipes-desc">
+        <caption id="recipes-desc">Comparison of classic dishes</caption>
+        <thead>
+          <tr><th>Dish</th><th>Origin</th><th>Main ingredient</th><th>Cook time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pizza Margherita</td><td>Italy</td><td>Flour/tomato/cheese</td><td>10–15 min</td></tr>
+          <tr><td>Sushi</td><td>Japan</td><td>Rice/seafood</td><td>Varies</td></tr>
+          <tr><td>Paella</td><td>Spain</td><td>Rice/seafood</td><td>30–45 min</td></tr>
+        </tbody>
+      </table>
+
+      <p><mark>Note:</mark> Times are approximate.</p>
+    </section>
+
+    <!-- Aside for fun facts, address, and citation-like blockquote -->
+    <aside class="card">
+      <h3>Fun fact</h3>
+      <p><small>Many "classic" dishes were once street food or rural peasant food before becoming national symbols.</small></p>
+      <blockquote cite="https://example.com/food-history">
+        "Food history shows how ingredients and trade shaped national dishes." — <cite>Food History Quarterly</cite>
+      </blockquote>
+    </aside>
+
+    <!-- Accessibility: time, data, meter, progress, output -->
+    <section class="card">
+      <h2>Extras & Accessibility</h2>
+      <p>Current page snapshot taken on <time datetime="2025-11-23">November 23, 2025</time>.</p>
+
+      <p>Popularity meter for featured dish:</p>
+      <meter value="0.8" min="0" max="1">80%</meter>
+
+      <p>Page load progress (demo):</p>
+      <progress value="0.6" max="1">60%</progress>
+
+      <p>Conversions: <data value="3.5">3.5 servings</data></p>
+      <p>Last search result count: <output name="results">12</output></p>
+    </section>
+
+    <!-- Small interactive demo using details & summary and a template -->
+    <section class="card">
+      <h2>Interactive snippet</h2>
+      <details>
+        <summary>Open to see a quick template demo</summary>
+        <template id="food-template">
+          <article class="card">
+            <h4>{{name}}</h4>
+            <p>{{desc}}</p>
+          </article>
+        </template>
+        <div id="demo-target"></div>
+        <script>
+          // small client-side demo: render a template
+          (function(){
+            const tpl = document.getElementById('food-template');
+            const clone = tpl.content.cloneNode(true);
+            clone.querySelector('h4').textContent = 'Crème Brûlée (France)';
+            clone.querySelector('p').textContent = 'A cre
